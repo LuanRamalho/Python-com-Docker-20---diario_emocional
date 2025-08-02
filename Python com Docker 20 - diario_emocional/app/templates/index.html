@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Diário Emocional</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Diário Emocional</h1>
+        <form method="POST">
+            <textarea name="texto" placeholder="Como você se sentiu hoje?" required></textarea>
+            <button type="submit">Registrar Emoção</button>
+        </form>
+        {% if motivacional %}
+        <div class="motivacional">
+            <p>{{ motivacional }}</p>
+        </div>
+        {% endif %}
+        <div class="grafico">
+            {{ grafico|safe }}
+        </div>
+        <div class="historico">
+            <h2>Histórico</h2>
+            <ul>
+                {% for entrada in entradas %}
+                <li>
+                    <strong>{{ entrada["data"] }}</strong>: {{ entrada["emocao"] }}
+                    <br>{{ entrada["texto"] }}
+                    <br>
+                    <a href="{{ url_for('editar', entrada_id=entrada['id']) }}">✏️ Editar</a> |
+                    <a href="{{ url_for('deletar', entrada_id=entrada['id']) }}" onclick="return confirm('Tem certeza que deseja excluir?')">🗑️ Excluir</a>
+                    <hr>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

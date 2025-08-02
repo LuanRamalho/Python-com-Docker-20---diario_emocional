@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Emoção</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>✏️ Editar Entrada</h1>
+    <form method="POST">
+        <textarea name="texto" required>{{ entrada["texto"] }}</textarea>
+        <button type="submit">Salvar Alterações</button>
+    </form>
+    <br>
+    <a href="{{ url_for('index') }}">← Voltar</a>
+</div>
+</body>
+</html>
